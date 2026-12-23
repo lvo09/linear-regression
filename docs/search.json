@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "My name is Linh, and I am a first-year MSc Statistics student at the University of Victoria.\nI have always been passionate about science communication and finding intuitive ways to explain statistical ideas. This website is my first attempt at sharing what I have learned so far and making mathematics and statistics more accessible to others.\nHere, I write about mathematics, statistics, and the ideas underlying statistical models. Through these articles, I hope to document my academic journey, explore how I interpret and visualize mathematical concepts, and develop explanations that are intuitive, clear, and mathematically rigorous.\nUltimately, my goal is to make complex ideas less intimidating and to share not only the results themselves, but also the reasoning and intuition behind them. :)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Understanding Linear Regression",
+    "section": "",
+    "text": "Linear regression is one of the most fundamental tools in statistics. In my opinion, it has some very nice geometric interpretationthat motivates me to start this series, hoping readers will gain a better geometric understanding behind this model!"
+  },
+  {
+    "objectID": "index.html#start-reading",
+    "href": "index.html#start-reading",
+    "title": "Understanding Linear Regression",
+    "section": "Start reading",
+    "text": "Start reading\n\n1. The Motivation for Linear Regression\nWhy do we need linear regression in the first place? What does it mean to model the relationship between a response and one or more predictors?\nRead article.\n\n\n2. The Geometry of OLS Estimator\nWhat’s really going on when linear regression makes an estimate?\nRead article."
+  }
+]

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Art of Linear Regression — Interactive Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#ffffff;--bg:#000000;--pk:#a9d3ec;--line:#cfe3f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 "Open Sans",system-ui,sans-serif}
+main{width:min(1120px,calc(100% - 36px));margin:44px auto 80px}
+h1,h2{color:var(--pk)}
+h1{margin:.35rem 0 .5rem;font-size:clamp(2rem,5vw,3.25rem);line-height:1.12}
+h2{margin:0 0 .3rem;font-size:clamp(1.45rem,3vw,1.9rem)}
+h3{margin:0 0 1rem;color:var(--pk);font-size:1.05rem;font-weight:600}
+header{padding:18px 0 30px;border-bottom:1px solid var(--line)}
+header p{max-width:none;margin:0}
+section{margin-top:42px}
+p{max-width:none}
+.m{font-weight:700}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start;margin:24px 0}
+.fig{min-width:0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+mjx-container svg{display:inline-block;width:auto}
+.cap{margin:10px 3px 2px;font-size:.88rem;line-height:1.5}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:.94rem}
+input[type=range]{width:min(230px,55vw);accent-color:var(--pk);cursor:pointer}
+input[type=checkbox]{accent-color:var(--pk)}
+button{border:1px solid var(--pk);border-radius:9px;padding:9px 13px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+button:hover{background:var(--pk)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.ro{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.ro span{flex:1 1 190px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.bad{text-decoration:underline wavy var(--pk);text-underline-offset:4px}
+.box{margin:18px 0 0;padding-left:14px;border-left:3px solid var(--pk)}
+.ax{stroke:var(--ink);stroke-width:1.2;opacity:.6}
+.zero{stroke:var(--ink);stroke-dasharray:4 4;opacity:.4}
+.tx{fill:var(--ink);font:11px "Open Sans",sans-serif}
+@media(max-width:760px){main{margin:14px auto 42px}.row{grid-template-columns:1fr}.ctl label,.ctl button{width:100%}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}}</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</head>
+<body>
+
+<p style="display:flex;justify-content:space-between;margin-top:48px">
+  <a href="../index.html" style="color:#a9d3ec">Back to main page</a>
+</p>
+
+<main>
+<header><h1>Linear Regression</h1>
+<p>Part II: Geometric Intepretation of the OLS Estimator, Orthogonal Projection Matrix</p></header>
+
+
+<section><h2>1. Subspace</h2>
+<p>
+Let's first introduce the idea of a linear subspace.
+</p>
+<p>
+Let X be a \(n \times k\) matrix. A subspace spanned by columns matrix X 
+is defined as \(S(X) = S(x_1,\cdots, x_k) = \{ \sum_{i=1}^{k}b_ix_i: b_i \in R \ \ \ \forall i \}\).
+</p>
+
+
+<p>
+  This means that any vector \(u\) created by taking linear combination of the column vectors in X will lie in \(S(X)\).
+  Another way that I like to intepret this is you can reach any point that lies in the subspace spanned by the column vectors in X 
+  by scaling \(b_i\) apporpriately.
+  We can illustrate this idea below for \(k=1\) and \(k=2\).
+</p>
+<video src="ch2_illustration/Subspace.mp4" controls width="800"></video>
+
+
+</section>
+
+<section><h2>2. OLS Estimates Derivation using Matrices</h2>
+<p>
+Consider 
+\[
+y = X\beta + u
+\]
+where y is an \(n\)-vector, X is a \(n \times k\) 
+matrix where \(k\) refers to the number of covariates and \(\beta\) is a \(k\)-vector.</p>
+
+<p> 
+Using Least Squares, we can estimate \(\beta\):
+\[
+\hat \beta = \text{argmin}_{\beta} \text{RSS}(\beta) = \text{argmin}_{\beta} ||y-X\beta||^2 = \text{argmin}_{\beta}(y-X\beta)^T(y-X\beta)
+\]
+
+Expanding \(\text{RSS}(\beta)\) gives
+\[
+\text{RSS}(\beta) = y^Ty-2\beta^TX^Ty+\beta^TX^TX\beta
+\]
+
+Differentiating w.r.t \(\beta\)
+\[
+\frac{\partial}{\partial \beta} \text{RSS}(\beta) = -2 X^T(y-X\beta) \ \ \ \ \ \  \ (1)
+\]
+
+Setting \((1)\) to 0 gives 
+\[
+\hat \beta = (X^TX)^{-1} X^T y
+\]
+
+Hence, the fitted values \(\hat y = X\hat \beta = \sum_{i=1}^{k} \hat\beta_ix_i\). 
+By definition of a subspace, vector \(\hat y \in S(X)\). 
+</p>
+</section>
+
+<section><h2>3. Linear Independence</h2>
+<p> 
+\(x_1, \cdots, x_k\) are said to be linearly dependent if we can write one of them as a linear combination of the others. 
+I.e.,  \(\exists x_i, 1 \leq i \leq k\) and coefficient \(c_i\) such that \(x_i = \sum_{j \neq i } c_jx_j\). Equivalently, 
+that means \(\exists b \neq 0\) such that \(\sum_{i=1}^{k}b_ix_i = 0\). 
+</p>
+
+<p>
+This is important because \((X^TX)^{-1}\) must exist, meaning that columns of X should be linearly independent. If this does not hold, \(\beta\) cannot be uniquely determined. 
+</p>
+
+</section>
+
+<section><h2>4. Why residual vector is orthogonal to  S(X)</h2>
+
+We define the residual vector \(\hat u = y - \hat y \), which is the unexplained variation in y under the model.
+<p>
+
+When setting \((1)\) to 0, we get \(X^T(y-X\hat\beta) = 0 
+\Longleftrightarrow X^T\hat u= 0 \). 
+Hence, \(\hat u \perp\) every vector  in \(S(X)\).
+</p>
+
+<p>
+  Another way to think about it is  we find \(\hat \beta\) by minimizing the length of \(\hat \mu\) and it is the shortest when it is orthogonal to \(S(X)\) which is where all the possible fitted values \(\hat y\) lie.
+</p>
+<video src="ch2_illustration/OLSGeometry.mp4" controls width="800"></video>
+
+</section>
+
+<section><h2>5. Orthogonal Projection</h2>
+
+<p>
+  An orthogonal projection maps any point into the point of the subspace that is closest to it.
+</p>
+
+<p>
+  We can decompose y into predicted values \(\hat y\) and the residuals:
+
+  \[
+  y = X\hat\beta + y - X\hat\beta
+    = \underbrace{P_X y}_{\text{predicted values } \hat y}
+    + \underbrace{M_X y}_{\text{residuals } \hat u}
+  \]
+
+  where \(P_X = X(X^TX)^{-1}X^T\) and \(M_X = I - P_X\).
+</p>
+
+<p>
+  \(P_X\) is known as the orthogonal projection matrices that takes y and projects it onto column space of \(X\). 
+  Therefore, \(S(P_Xy) = S(X)\).
+  We also call this matrix "Hat matrix" which summarizes what the regression model transform y into.
+</p>
+
+<video src="ch2_illustration/Projection.mp4" controls width="800"></video>
+<p>
+  Since \(M_X \perp P_X\),  \(S(M_Xy) = S^{\perp}(X)\) where \(S^{\perp}(X)\)
+  contains all the vectors that are perpendicular to every vector in \(S(X)\).
+  
+</p>
+
+
+
+<section><h3>Properties of \(P_X\) and \(M_X\)</h3>
+
+<ul>
+  <li><b>Idempotent</b>: projecting y onto the plane and proejct the result onto the plane again wouldn't do anything 
+    \(\rightarrow P_X(P_Xy) = P_X^2y=P_Xy\). 
+  <li><b>Symmetric</b>: \(P_X^T=P_X\) and \(M_X^T = M_X\).
+  <li> \(P_XM_X=0\).
+
+  </li>
+  
+  </li>
+</ul>
+
+
+</section>
+</main>
