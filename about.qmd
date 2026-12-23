@@ -1,0 +1,12 @@
+
+---
+title: "About"
+---
+
+My name is Linh, and I am a first-year MSc Statistics student at the University of Victoria.
+
+I have always been passionate about science communication and finding intuitive ways to explain statistical ideas. This website is my first attempt at sharing what I have learned so far and making mathematics and statistics more accessible to others.
+
+Here, I write about mathematics, statistics, and the ideas underlying statistical models. Through these articles, I hope to document my academic journey, explore how I interpret and visualize mathematical concepts, and develop explanations that are intuitive, clear, and mathematically rigorous.
+
+Ultimately, my goal is to make complex ideas less intimidating and to share not only the results themselves, but also the reasoning and intuition behind them. :)

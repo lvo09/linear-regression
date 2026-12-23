@@ -1,0 +1,20 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+$body-bg: #000000;
+$body-color: #ffffff;
+$primary: #a9d3ec;
+$link-color: #a9d3ec;
+$headings-color: #a9d3ec;
+$border-color: #cfe3f3;
+$font-family-sans-serif: "Open Sans", system-ui, sans-serif;
+$navbar-bg: #000000;
+$navbar-fg: #ffffff;
+$navbar-hl: #a9d3ec;
+
+/*-- scss:rules --*/
+body { line-height: 1.72; }
+.navbar { border-bottom: 1px solid $border-color; }
+.dropdown-menu { background-color: #000000; border-color: $border-color; }
+.dropdown-item { color: #ffffff; }
+.dropdown-item:hover, .dropdown-item.active { background-color: #a9d3ec; color: #000000; }

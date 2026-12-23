@@ -1,0 +1,25 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - articles/
+    - .nojekyll
+
+website:
+  title: "Understanding Linear Regression"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Chapters
+        menu:
+          - href: articles/ch1_Motivation.html
+            text: "1. Motivation"
+          - href: articles/ch2_OLSgeometry.html
+            text: "2. OLS geometry"
+      - about.qmd
+
+format:
+  html:
+    theme: [darkly, notes.scss]
+    css: styles.css

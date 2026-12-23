@@ -1,0 +1,27 @@
+
+---
+title: "Understanding Linear Regression"
+---
+
+
+Linear regression is one of the most fundamental tools
+in statistics. In my opinion, it has some very nice geometric interpretationthat motivates me to start this series,
+hoping readers will gain a better geometric understanding behind this model!
+
+
+## Start reading
+
+### 1. The Motivation for Linear Regression
+
+Why do we need linear regression in the first place?
+What does it mean to model the relationship between
+a response and one or more predictors?
+
+[Read article](articles/ch1_Motivation.html).
+
+### 2. The Geometry of OLS Estimator
+
+What's really going on when linear regression makes an estimate?
+
+[Read article](articles/ch2_OLSgeometry.html).
+
